@@ -1,0 +1,387 @@
+/* ==========================================================================
+   NIXORA DESIGN SYSTEM & RESPONSIVE SETUP
+   ========================================================================== */
+
+:root {
+    /* Color Palette */
+    --bg-home: #d7eaff;       /* Light Blue */
+    --bg-about: #3ba4f6;      /* Sky Blue */
+    --bg-services: #1c68b7;   /* Medium Blue */
+    --bg-portfolio: #162c64;  /* Navy Blue */
+    --bg-contact: #131249;    /* Dark Indigo */
+    
+    --text-dark: #0f172a;
+    --text-light: #ffffff;
+    --text-muted-dark: #475569;
+    --text-muted-light: #94a3b8;
+    
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+    --font-display: 'Poppins', sans-serif;
+    
+    /* Responsive Grid & Spacing */
+    --container-max-width: 1280px;
+    --container-padding: 2rem;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s ease;
+}
+
+/* 1. CSS Reset & Base Rules */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-home);
+    color: var(--text-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Responsive Layout Containers */
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLING
+   ========================================================================== */
+.header-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 100%; /* Overrides default container constraint */
+    padding-left: 6%; /* Push logo to left corner */
+    padding-right: 6%; /* Push links to right corner */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.logo-icon {
+    height: 44px; /* Matches Figma design proportions */
+    width: auto;
+}
+
+.logo-text {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.03em;
+}
+
+/* Desktop Navigation Link Styling */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5.5rem; /* Increased space between hypertext links */
+}
+
+.nav-item {
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #475569; /* Slate gray for unselected links */
+    position: relative;
+    padding: 0.5rem 0;
+    transition: var(--transition-smooth);
+}
+
+.nav-item:hover {
+    color: #0056FF; /* Brand blue from Figma */
+}
+
+/* Active Link Underline style based on Figma screen */
+.nav-item.active {
+    color: #0056FF; /* Highlighted blue text */
+    font-weight: 700;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #0056FF;
+    border-radius: 4px;
+}
+
+/* CSS Checkbox Toggle Hack for responsive mobile menu */
+.menu-toggle {
+    display: none;
+}
+
+.menu-button {
+    display: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #0f172a;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: #0f172a;
+    transition: var(--transition-smooth);
+}
+
+.hamburger::before {
+    top: -6px;
+}
+
+.hamburger::after {
+    bottom: -6px;
+}
+
+/* Mobile responsive navigation styles */
+@media (max-width: 768px) {
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: #ffffff;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 999;
+    }
+
+    .nav-item {
+        font-size: 1.25rem;
+    }
+
+    .nav-item.active::after {
+        bottom: -4px;
+        height: 4px;
+    }
+
+    /* Transform hamburger into close (X) button on toggle check */
+    .menu-toggle:checked ~ .menu-button .hamburger {
+        background-color: transparent;
+    }
+
+    .menu-toggle:checked ~ .menu-button .hamburger::before {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle:checked ~ .menu-button .hamburger::after {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Pull drawer out when menu is checked */
+    .menu-toggle:checked ~ .nav-links {
+        right: 0;
+    }
+}
+
+/* Adjust page padding to account for fixed header-nav */
+body {
+    padding-top: 80px;
+}
+
+/* 3. Section Definitions (Stack of full-screen heights or content-adaptive heights) */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 6rem 0;
+    width: 100%;
+    transition: var(--transition-smooth);
+    scroll-margin-top: 80px; /* Accounts for fixed header-nav height */
+}
+
+/* Section Colors based on Figma */
+.hero-section {
+    background-color: #d2e7f9;
+    color: #101c54;
+}
+
+.about-section {
+    background-color: #41a5f5;
+    color: #101c54;
+}
+
+.services-section {
+    background-color: #1d68b7;
+    color: #b3e5fc;
+}
+
+.portfolio-section {
+    background-color: #162c64;
+    color: #7fc7ff;
+}
+
+.contact-section {
+    background-color: #131249;
+    color: #ffffff;
+}
+
+/* Typography styles for sections */
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 8vw, 7.5rem); /* Defensive responsive sizing */
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0;
+    line-height: 1;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 180px;
+    height: 6px; /* Thick bold line matching the screenshot */
+    background-color: currentColor;
+    margin: 2rem auto 0;
+    border-radius: 2px;
+}
+
+/* 4. Utilities */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+/* 5. Responsive Adjustments (Media Queries) */
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 4rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --container-padding: 1rem;
+    }
+}
+
+/* ==========================================================================
+   5. FOOTER STYLING
+   ========================================================================== */
+.footer {
+    background-color: #131249; /* Matches the dark indigo contact-section */
+    color: rgba(255, 255, 255, 0.45);
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    padding: 3rem 0;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 6%;
+    padding-right: 6%;
+}
+
+.back-to-top {
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.back-to-top:hover {
+    color: #ffffff;
+}
+
+/* Responsive adjustments for logo and footer layout */
+@media (max-width: 576px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 1.25rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.45rem;
+    }
+    .logo-icon {
+        height: 34px;
+    }
+    .nav-container {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
